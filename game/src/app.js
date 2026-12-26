@@ -127,6 +127,13 @@ $('btnPlay').onclick = () => {
   renderArena();
 };
 $('selSpeed').onchange = () => { if (timer) { stopPlay(); $('btnPlay').onclick(); } };
+// Keyboard: space plays/pauses, arrows step one order at a time.
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, select, textarea')) return;
+  if (e.code === 'Space') { e.preventDefault(); $('btnPlay').onclick(); }
+  else if (e.code === 'ArrowRight') $('btnStep').onclick();
+  else if (e.code === 'ArrowLeft') $('btnBack').onclick();
+});
 renderArena();
 
 // --- replay ---------------------------------------------------------------
